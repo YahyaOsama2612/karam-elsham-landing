@@ -1,0 +1,13 @@
+/* ---------- quick view ---------- */
+.fk-modal{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(20,8,3,.72);backdrop-filter:blur(10px);animation:fk-fade .3s ease}
+.fk-modal__card{position:relative;width:min(960px,100%);max-height:calc(100svh - 40px);overflow:auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  border-radius:34px;background:var(--cream);color:var(--ink);box-shadow:0 60px 100px -30px rgba(0,0,0,.8);animation:fk-modal-in .5s var(--spring)}
+.fk-modal__media{aspect-ratio:1;background:var(--cream-2)}
+.fk-modal__media img,.fk-modal__media .fk-ph{width:100%;height:100%;object-fit:cover}
+.fk-modal__body{padding:40px 34px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.fk-modal__body h3{font-family:var(--display);font-weight:400;font-size:clamp(38px,4.4vw,58px);line-height:1.05;color:var(--g800)}
+.fk-modal__desc{font-size:17px;line-height:1.8;color:#5a4636}
+.fk-modal__buy{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px}
+.fk-modal__x{position:absolute;top:14px;inset-inline-end:14px;z-index:2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--g800);box-shadow:0 6px 16px rgba(0,0,0,.2)}
+@keyframes fk-fade{from{opacity:0}}
+@keyframes fk-modal-in{from{opacity:0;transform:translateY(40px) scale(.94)}}

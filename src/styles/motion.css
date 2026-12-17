@@ -1,0 +1,89 @@
+/* ---------- motion & micro-interactions ---------- */
+
+/* sliding pills (menu tabs, share-box switch, moods) */
+.fk-pills{position:relative;display:inline-flex;gap:4px;padding:6px;border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none;isolation:isolate;
+  -webkit-overflow-scrolling:touch}
+.fk-pills::-webkit-scrollbar{display:none}
+.fk-pills button{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 20px;min-height:44px;border-radius:999px;
+  font-weight:600;font-size:16px;white-space:nowrap;flex:none;transition:color .35s ease}
+.fk-pills button:disabled{cursor:default}
+.fk-pills small{font-size:12px;font-weight:700;min-width:24px;height:24px;padding:0 6px;display:grid;place-items:center;border-radius:12px;transition:background .35s,color .35s}
+.fk-pills__ind{position:absolute;top:0;left:0;z-index:0;border-radius:999px;pointer-events:none;
+  transition:transform .55s var(--spring),width .55s var(--spring),height .3s ease}
+.fk-pills--dark{background:rgba(0,0,0,.25);box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
+.fk-pills--dark button{color:rgba(255,245,228,.78)}
+.fk-pills--dark button.is-on{color:var(--g800)}
+.fk-pills--dark .fk-pills__ind{background:var(--cream);box-shadow:0 8px 18px -6px rgba(0,0,0,.45)}
+.fk-pills--light{background:#fff;box-shadow:0 3px 0 #e3d3b3,0 14px 26px -16px rgba(31,14,6,.45)}
+.fk-pills--light button{color:var(--g800)}
+.fk-pills--light button.is-on{color:var(--cream)}
+.fk-pills--light small{background:var(--cream-2)}
+.fk-pills--light button.is-on small{background:var(--or);color:#fff}
+.fk-pills--light .fk-pills__ind{background:var(--g700);box-shadow:0 10px 20px -8px rgba(31,14,6,.7)}
+.fk-pills--seg{margin:28px 0 20px}
+.fk-pills--moods{margin:26px 0 22px}
+.fk-pills--fill{display:flex;width:100%}
+.fk-pills--fill button{flex:1 1 0}
+.fk-menu__tabs{max-width:1240px;margin:0 auto 36px}
+
+/* language switch: sliding knob */
+.fk-lang{position:relative}
+.fk-lang__ind{position:absolute;top:4px;bottom:4px;width:38px;border-radius:999px;background:var(--cream);transition:inset-inline-start .45s var(--spring);inset-inline-start:4px}
+.fk[lang=en] .fk-lang__ind{inset-inline-start:calc(100% - 42px)}
+.fk-lang span:not(.fk-lang__ind){position:relative;z-index:1;background:none!important;transition:color .3s}
+.fk-lang span.is-on{color:var(--g800)}
+
+/* headings: words rise from behind a mask */
+.fk .fk-rt[data-reveal]{opacity:1;transform:none}
+.fk-rt__w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .2em .45em;margin:0 -.2em -.45em}
+.fk-rt__i{display:inline-block;transform:translateY(115%) rotate(6deg);transform-origin:0 100%;
+  transition:transform 1s var(--ease);transition-delay:calc(var(--wi) * 80ms + .05s)}
+.fk-rt.is-in .fk-rt__i{transform:none}
+
+/* magnetic order buttons (uses the independent `translate` property) */
+.fk-btn{translate:var(--mag,0px 0px);transition:transform .35s var(--spring),box-shadow .35s var(--ease),background .3s,color .3s,translate .35s var(--ease)}
+
+/* "added" bump on the order button after a photo flies into it */
+@keyframes fk-bump{0%{transform:scale(1)}30%{transform:scale(1.18) rotate(-4deg)}60%{transform:scale(.95)}100%{transform:none}}
+.fk-bump{animation:fk-bump .6s var(--spring)}
+
+/* soft scroll parallax for big visuals */
+.fk [data-parallax]{translate:0 var(--py,0px)}
+
+/* marquees lean with scroll speed */
+.fk-marquee span{transform:skewX(calc(var(--vel,0) * -0.5deg));transition:transform .25s ease-out}
+
+/* hero gradient text slowly flows */
+.fk-grad{background-size:220% 100%;animation:fk-grad 7s ease-in-out infinite alternate}
+@keyframes fk-grad{to{background-position:100% 0}}
+
+/* spotlight that follows the pointer on branch cards */
+.fk-spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
+  background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),rgba(255,245,228,.16),transparent 60%)}
+.fk-spot:hover::before{opacity:1}
+.fk-branch{transition:transform .45s var(--spring)}
+.fk-branch:hover{transform:translateY(-6px)}
+
+/* "Hungry?" title wobbles gently */
+.fk-wobble{display:inline-block;animation:fk-hungry 3.2s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes fk-hungry{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.02)}}
+
+/* price hidden while the reel spins (keeps its space, so nothing jumps) */
+.fk-price.is-ghost{opacity:0}
+.fk-price{transition:opacity .3s}
+
+/* notice + logo fallback */
+.fk-logo-ph{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--g500);color:#fff;font-family:'Lilita One',var(--display);font-size:20px;line-height:1}
+.fk-nav__brand .fk-logo-ph{width:44px;height:44px;box-shadow:0 0 0 3px rgba(255,245,228,.9)}
+.fk-foot__brand .fk-logo-ph{width:56px;height:56px;font-size:24px}
+.fk-splash__logo .fk-logo-ph{font-size:40px;box-shadow:0 0 0 4px var(--cream)}
+
+/* Karam El Sham: brand text in logo spots, clickable tiles */
+.fk-nav__brand span{font-family:var(--display);font-size:28px}
+.fk-ph__logo{font-family:var(--display);font-size:34px;line-height:1.1}
+.fk-splash__word{font-family:var(--display);font-size:40px;letter-spacing:0}
+.fk-foot__brand b{font-family:var(--display)}
+.fk-logo-ph{font-family:var(--display);font-size:24px;background:var(--honey);color:var(--g700)}
+a.fk-tile{text-decoration:none}
+.fk-hero__copy .fk-kpis a{color:inherit}
+.fk-kpis dt svg{color:var(--honey)}

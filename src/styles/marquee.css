@@ -1,0 +1,12 @@
+/* ---------- marquee ---------- */
+.fk-marquee{position:relative;z-index:5;overflow:hidden;padding:16px 0;transform:rotate(-2deg);margin:-24px -20px;box-shadow:0 16px 30px -14px rgba(0,0,0,.55)}
+.fk-marquee--orange{background:linear-gradient(180deg,#EE5530,var(--or));color:#fff}
+.fk-marquee--green{background:var(--g500);color:#fff;transform:rotate(1.5deg)}
+.fk-marquee__track{display:flex;width:max-content;animation:fk-marq 38s linear infinite}
+.fk-marquee.is-reverse .fk-marquee__track{animation-direction:reverse}
+.fk-marquee span{display:inline-flex;align-items:center;gap:24px;padding-inline-end:24px;font-family:var(--display);font-size:clamp(24px,3vw,40px);line-height:1.25;white-space:nowrap}
+.fk-marquee span svg{color:var(--honey)}
+.fk-marquee--orange span svg{color:var(--g800)}
+@keyframes fk-marq{to{transform:translateX(50%)}}
+@keyframes fk-marq-ltr{to{transform:translateX(-50%)}}
+.fk[dir=ltr] .fk-marquee__track,.fk[dir=ltr] .fk-final__track{animation-name:fk-marq-ltr}

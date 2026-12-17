@@ -1,0 +1,116 @@
+/* All interface text in Arabic and English. */
+
+export const COPY = {
+  ar: {
+    dir: "rtl", cur: "ج.م",
+    blockedNote: "الصور متقفلة في المعاينة دي. افتح الملف في المتصفح عشان تشوف صور الأكل.",
+    switchTo: "EN", switchLabel: "Switch to English",
+    brand: "كرم الشام", brandSub: "مأكولات شامية",
+    nav: { box: "الماريا", match: "اختارلي", menu: "المنيو", branches: "الفروع" },
+    order: "اطلب دلوقتي",
+    hero: {
+      live: "دليفري", chip: "القاهرة والجيزة وإسكندرية",
+      a: "ملوك", b: "الكرم", c: "من قلب الشام",
+      lead: "شاورما شامي على أصولها: أكبر ساندوتشات، وأجمد بوكسات، وماريا مقرمشة على مزاج الأكيلة.",
+      menu: "شوف المنيو", rating: "متابع على إنستجرام", fans: "الخط الساخن", branches: "منطقة فيها فروعنا",
+      fresh: "من قلب الشام", items: (n) => `+${n} صنف`,
+    },
+    why: {
+      title: "ليه كرم الشام؟",
+      fresh: "على مزاج الأكيلة", freshSub: "أكبر ساندوتشات وأجمد بوكسات، والشاورما شامي على أصولها.",
+      fans: "متابع على إنستجرام", rating: "الخط الساخن",
+      delivery: "اطلب أونلاين", deliverySub: "اختار من المنيو واطلب في ثواني من موقع الطلب.",
+      where: "فروع في كل حتة", items: "صنف شاورما وفتة وماريا",
+    },
+    box: {
+      kicker: "Cheesy · Crispy · Loaded", title: "الماريا",
+      body: "عيش مقرمش من برّه وشاورما من جوّه. دجاج ولا لحم ولا ميكس، ولو بتحب الجبنة يبقى التشيزي ماريا.",
+      seg: ["تشيزي", "ميكس", "دجاج", "لحم"], cta: "اطلب الماريا", sticker: ["4", "أنواع", "ماريا"],
+    },
+    match: {
+      title: "مش عارف تختار؟", sub: "اختار مزاجك، ولف العجلة، وسيب كرم الشام يختارلك.",
+      moods: { sandwich: "ساندوتش", fattah: "فتة", squad: "وجبة للشلة" },
+      spin: "لف العجلة", again: "لف تاني", spinning: "بنختار...", pick: "نصيبك النهارده", cta: "اطلبها",
+      idle: "اضغط لف العجلة",
+    },
+    menu: {
+      title: "المنيو", sub: (n) => `${n} صنف بين الساندوتشات والفتات والماريا والوجبات، والأسعار بالجنيه المصري.`,
+      search: "دوّر في المنيو... ماريا، فتة، شيدر",
+      empty: (q) => `مفيش نتيجة لـ «${q}». جرّب «ماريا» أو «فتة».`,
+      results: (n) => `${n} نتيجة`, clear: "امسح البحث",
+      cta: "اطلبها", details: "تفاصيل", addons: "", close: "اقفل",
+      noPhoto: "الصورة قريب",
+    },
+    bites: {
+      kicker: "اسمها لوحده يكفي", cta: "عايز أجربها", badge: "من قسم الفتات",
+      body: "طبق الكرم اللي الكل بيسأل عليه. ولو عايز تكمّل الطلب، المقبلات مستنياك.",
+    },
+    branches: {
+      title: "فروعنا", body: "في القاهرة والجيزة وإسكندرية والمنصورة، والطلب أونلاين من موقعنا.",
+      perks: ["اطلب أونلاين", "الخط الساخن 19509", "من قلب الشام", "+14 منطقة"],
+      map: "افتح الخريطة", callKicker: "الخط الساخن", callTitle: "كلمنا على",
+      areasTitle: "موجودين في",
+    },
+    final: {
+      title: "جعان؟", sub: "الشاورما مستنياك، وطلبك على بعد ضغطة.", cta: "اطلب دلوقتي",
+    },
+    foot: "مأكولات شامية · من قلب الشام",
+    bar: { call: "اتصل", order: "اطلب دلوقتي", branches: "الفروع" },
+  },
+  en: {
+    dir: "ltr", cur: "EGP",
+    blockedNote: "Photos are blocked in this preview. Open the file in your browser to see the food.",
+    switchTo: "ع", switchLabel: "التحويل للعربي",
+    brand: "Karam El Sham", brandSub: "Levantine food",
+    nav: { box: "Maria", match: "Pick for me", menu: "Menu", branches: "Branches" },
+    order: "Order now",
+    hero: {
+      live: "Delivery", chip: "Cairo · Giza · Alexandria",
+      a: "Kings", b: "of Karam", c: "straight from Sham.",
+      lead: "Proper Syrian shawarma: the biggest sandwiches, loaded boxes and crispy Maria, made for real food lovers.",
+      menu: "See the menu", rating: "Instagram followers", fans: "Hotline", branches: "areas with branches",
+      fresh: "From the heart of Sham", items: (n) => `${n}+ items`,
+    },
+    why: {
+      title: "Why Karam El Sham?",
+      fresh: "Made for food lovers", freshSub: "The biggest sandwiches, loaded boxes and proper Syrian shawarma.",
+      fans: "Instagram followers", rating: "Hotline",
+      delivery: "Order online", deliverySub: "Pick from the menu and order in seconds on our ordering site.",
+      where: "Branches everywhere", items: "shawarma, fattah & Maria items",
+    },
+    box: {
+      kicker: "Cheesy · Crispy · Loaded", title: "Maria",
+      body: "Crispy bread outside, shawarma inside. Chicken, meat or mix, and for cheese lovers, the Cheesy Maria.",
+      seg: ["Cheesy", "Mix", "Chicken", "Meat"], cta: "Order Maria", sticker: ["4", "kinds", "of Maria"],
+    },
+    match: {
+      title: "Can't decide?", sub: "Pick your mood, spin the wheel and let Karam El Sham choose for you.",
+      moods: { sandwich: "Sandwich", fattah: "Fattah", squad: "Meal for the squad" },
+      spin: "Spin it", again: "Spin again", spinning: "Picking...", pick: "Today's pick", cta: "Order it",
+      idle: "Hit spin",
+    },
+    menu: {
+      title: "The menu", sub: (n) => `${n} sandwiches, fattah, Maria and meals. Prices in Egyptian pounds.`,
+      search: "Search... Maria, fattah, cheddar",
+      empty: (q) => `No match for “${q}”. Try “Maria” or “fattah”.`,
+      results: (n) => `${n} result${n === 1 ? "" : "s"}`, clear: "Clear search",
+      cta: "Order", details: "Details", addons: "", close: "Close",
+      noPhoto: "Photo coming soon",
+    },
+    bites: {
+      kicker: "The name says it all", cta: "I want to try it", badge: "From the fattah menu",
+      body: "The Karam dish everyone asks about. Add a side or two to complete your order.",
+    },
+    branches: {
+      title: "Our branches", body: "Across Cairo, Giza, Alexandria and Mansoura, and online ordering from our site.",
+      perks: ["Order online", "Hotline 19509", "From the heart of Sham", "14+ areas"],
+      map: "Open map", callKicker: "Hotline", callTitle: "Call us on",
+      areasTitle: "Find us in",
+    },
+    final: {
+      title: "Hungry?", sub: "Your shawarma is waiting. Your order is one tap away.", cta: "Order now",
+    },
+    foot: "Levantine food · from the heart of Sham",
+    bar: { call: "Call", order: "Order now", branches: "Branches" },
+  },
+};

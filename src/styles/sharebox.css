@@ -1,0 +1,20 @@
+/* ---------- share box ---------- */
+.fk-box{position:relative;padding:140px var(--pad) 130px;background:radial-gradient(60% 60% at 80% 50%,rgba(255,184,28,.18),transparent 70%),var(--g800);overflow:hidden}
+.fk-box__inner{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:70px;align-items:center}
+.fk-box__visual{position:relative;perspective:1400px}
+.fk-box__ring{position:absolute;inset:-6% -8%;border-radius:50%;border:2px dashed rgba(255,194,58,.4);animation:fk-spin 60s linear infinite}
+.fk-box__frame{--rx:0deg;--ry:0deg;position:relative;aspect-ratio:4/3;border-radius:34px;padding:12px;background:linear-gradient(160deg,#fff,#efe2c8);
+  transform:rotateX(calc(6deg + var(--rx))) rotateY(calc(10deg + var(--ry))) rotateZ(2deg);transition:transform .5s var(--ease);
+  box-shadow:0 -6px 0 #e0cfac inset,0 50px 80px -30px rgba(0,0,0,.7),0 18px 30px -14px rgba(0,0,0,.5)}
+.fk-box__frame .fk-box__img{position:absolute;inset:12px;width:calc(100% - 24px)!important;height:calc(100% - 24px);object-fit:cover;border-radius:24px;
+  opacity:0;transform:scale(1.06);transition:opacity .6s var(--ease),transform .9s var(--ease)}
+.fk-box__frame .fk-box__img.is-on{opacity:1;transform:none}
+.fk-box__sticker{position:absolute;top:-30px;inset-inline-start:-18px;width:130px;height:130px;border-radius:50%;display:flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--or);color:#fff;transform:rotate(10deg);box-shadow:0 7px 0 var(--or-d),0 22px 30px -10px rgba(0,0,0,.5);animation:fk-wobble 5s ease-in-out infinite;z-index:2}
+.fk-box__sticker b{font-family:var(--display);font-weight:400;font-size:64px;line-height:1}
+.fk-box__sticker span{font-weight:700;font-size:14px;line-height:1.3}
+@keyframes fk-wobble{50%{transform:rotate(-4deg) scale(1.05)}}
+.fk-box__copy .fk-h2{margin:4px 0 18px}
+.fk-box__detail{animation:fk-in .6s var(--ease)}
+.fk-box__detail p{font-size:18px;color:var(--cream);margin-bottom:22px}
+.fk-box__buy{display:flex;align-items:center;gap:22px;flex-wrap:wrap}

@@ -1,0 +1,8 @@
+/* ---------- sticky order ---------- */
+.fk-float{position:fixed;bottom:22px;inset-inline-end:22px;z-index:85;display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;
+  font-weight:700;font-size:17px;color:#fff;background:linear-gradient(180deg,#F2603A,var(--or));box-shadow:0 5px 0 var(--or-d),0 20px 34px -10px rgba(228,64,31,.7);
+  transform:translateY(140%) scale(.8);opacity:0;transition:transform .5s var(--spring),opacity .4s}
+.fk-float.is-on{transform:none;opacity:1}
+.fk-float::before{content:"";position:absolute;inset:-6px;border-radius:inherit;border:2px solid var(--or);opacity:0;animation:fk-ping 2.4s ease-out infinite}
+@keyframes fk-ping{0%{opacity:.8;transform:scale(.95)}100%{opacity:0;transform:scale(1.25)}}
+.fk-bar{display:none}

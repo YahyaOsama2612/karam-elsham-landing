@@ -1,0 +1,12 @@
+/* ---------- splash ---------- */
+.fk-splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+  background:radial-gradient(circle at 50% 45%,var(--g700),var(--g900) 70%);transition:opacity .6s ease,visibility .6s,clip-path .7s var(--ease);clip-path:circle(150% at 50% 50%)}
+.fk-splash.is-off{opacity:0;visibility:hidden;clip-path:circle(0% at 50% 50%)}
+.fk-splash__logo{position:relative;width:112px;height:112px;animation:fk-pop-plain .7s var(--spring) both}
+.fk-splash__logo img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 4px var(--cream),0 20px 40px rgba(0,0,0,.5)}
+.fk-splash__ring{position:absolute;inset:-14px;border-radius:50%;border:4px solid transparent;border-top-color:var(--or);border-right-color:var(--honey);animation:fk-spin 1s linear infinite}
+.fk-splash__word{font-family:'Lilita One',var(--display);font-size:34px;letter-spacing:.04em;color:var(--cream);animation:fk-in .6s .2s var(--ease) both}
+
+.fk-notice{position:fixed;top:84px;left:50%;translate:-50% 0;z-index:120;display:flex;align-items:center;gap:12px;width:max-content;max-width:calc(100vw - 24px);
+  padding:10px 10px 10px 18px;border-radius:16px;background:var(--honey);color:var(--g800);font-weight:600;font-size:14px;box-shadow:0 20px 40px -14px rgba(0,0,0,.6);animation:fk-card-up .5s var(--ease)}
+.fk-notice button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.08);flex:none}

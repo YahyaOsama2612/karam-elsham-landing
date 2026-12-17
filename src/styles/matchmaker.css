@@ -1,0 +1,52 @@
+/* ---------- matchmaker (slot reel) ---------- */
+.fk-match{position:relative;padding:130px var(--pad) 130px;background:linear-gradient(160deg,var(--g900),#2a1409 60%,var(--g800));overflow:hidden}
+.fk-match__inner{position:relative;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:center}
+.fk-match__dice{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:20px;background:var(--honey);color:var(--g800);transform:rotate(-10deg);
+  box-shadow:0 5px 0 #d99a12;margin-bottom:18px}
+.fk-match.is-spinning .fk-match__dice{animation:fk-dice .5s linear infinite}
+@keyframes fk-dice{to{transform:rotate(350deg)}}
+.fk-match .fk-h2{margin-bottom:14px}
+
+.fk-btn--spin{background:linear-gradient(180deg,#FFD15C,var(--honey));color:var(--g800);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 14px 30px -12px rgba(255,194,58,.8)}
+.fk-btn--spin:hover:not(:disabled){transform:translateY(-2px)}
+.fk-btn--spin:disabled{opacity:.85}
+.fk-btn--spin svg{transition:transform .6s var(--spring)}
+.fk-btn--spin:hover:not(:disabled) svg{transform:rotate(180deg)}
+
+.fk-match__machine{display:flex;flex-direction:column;align-items:center;gap:26px}
+.fk-reel{--bulb:12px;position:relative;width:min(420px,84vw);aspect-ratio:1;border-radius:40px;padding:22px;
+  background:linear-gradient(160deg,#F26A43,var(--or) 45%,var(--or-d));
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 -10px 24px rgba(0,0,0,.18) inset,0 50px 90px -30px rgba(0,0,0,.8),0 0 0 8px rgba(255,194,58,.16)}
+.fk-reel.is-done{animation:fk-reel-land .7s var(--spring)}
+@keyframes fk-reel-land{0%{transform:scale(.96)}55%{transform:scale(1.03)}100%{transform:none}}
+.fk-reel__window{position:relative;width:100%;aspect-ratio:1;border-radius:24px;overflow:hidden;background:var(--cream-2);
+  box-shadow:0 0 0 5px var(--cream),0 0 0 7px rgba(0,0,0,.15)}
+.fk-reel__strip{position:absolute;top:0;left:0;right:0;display:flex;flex-direction:column;will-change:transform;backface-visibility:hidden}
+.fk-reel__cell{width:100%;aspect-ratio:1;flex:none;overflow:hidden}
+.fk-reel__cell img,.fk-reel__cell .fk-ph{width:100%;height:100%;object-fit:cover}
+.fk-reel.is-spin .fk-reel__strip{animation:fk-reel-blur var(--spin-ms) linear}
+@keyframes fk-reel-blur{0%{filter:none}12%{filter:blur(3px)}65%{filter:blur(1.5px)}88%,100%{filter:none}}
+/* cylinder depth: darker at the top and bottom edges */
+.fk-reel__glass{position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(180deg,rgba(0,0,0,.38),transparent 18%,transparent 82%,rgba(0,0,0,.38)),
+             linear-gradient(115deg,rgba(255,255,255,.28),transparent 35%)}
+.fk-reel__bulbs{position:absolute;inset:0;pointer-events:none}
+.fk-reel__bulbs i{position:absolute;width:var(--bulb);height:var(--bulb);margin:calc(var(--bulb)/-2);border-radius:50%;
+  background:#FFE7A8;box-shadow:0 0 10px 2px rgba(255,210,90,.8);opacity:.35;animation:fk-chase 1.6s linear infinite;animation-delay:calc(var(--i) * -0.1s)}
+.fk-reel.is-spin .fk-reel__bulbs i{animation-duration:.48s;animation-delay:calc(var(--i) * -0.03s)}
+.fk-reel.is-done .fk-reel__bulbs i{animation:fk-flash .35s steps(2) 4}
+@keyframes fk-chase{0%,100%{opacity:.3}10%{opacity:1;background:#fff}25%{opacity:.3}}
+@keyframes fk-flash{0%{opacity:1;background:#fff}100%{opacity:.3}}
+
+.fk-reel__info{width:min(420px,100%);height:150px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fk-reel__label{height:22px;font-weight:600;font-size:15px;color:var(--honey)}
+.fk-reel__info h3{width:100%;height:1.25em;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.8vw,46px);line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
+.fk-match.is-spinning .fk-reel__info h3{opacity:.35}
+.fk-reel__row{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}
+.fk-reel__actions{display:flex;gap:10px;transition:opacity .35s,transform .45s var(--spring)}
+.fk-reel__actions.is-hidden{opacity:0;transform:translateY(8px) scale(.96);pointer-events:none;visibility:hidden}
+
+.fk-confetti{position:absolute;left:50%;top:50%;pointer-events:none;z-index:3}
+.fk-confetti i{position:absolute;width:10px;height:16px;border-radius:3px;background:var(--c);animation:fk-burst 1.2s var(--ease) forwards}
+@keyframes fk-burst{from{transform:rotate(var(--a)) translateY(0) rotate(0);opacity:1}to{transform:rotate(var(--a)) translateY(calc(-1*var(--dist) - 140px)) rotate(var(--r));opacity:0}}
